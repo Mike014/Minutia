@@ -53,6 +53,14 @@ Before hardening Minutia, I statically analyzed a commercial meeting-notes app a
 
 ## Quick start
 
+One command, from Git Bash or WSL on Windows. The first run sets everything up, every later run just starts the app:
+```bash
+./run.sh            # setup if needed, then start Minutia
+./run.sh --test     # run the test suite
+```
+
+Or step by step in PowerShell:
+
 ```powershell
 .\scripts\setup.ps1 -Dev            # venv, hash-locked deps, verified Italian Vosk model (~48 MB)
 .\.venv\Scripts\python.exe main.py  # then ⚙ Impostazioni → paste your OpenRouter key
