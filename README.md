@@ -31,16 +31,6 @@ Personal data is masked before anything leaves your machine.
 
 ## How it works
 
-```
- Microphone ──► sounddevice ──► Vosk (offline) ──► "Io" segments    ─┐
-                                                                     ├─► SQLCipher ─► PyQt5 UI
- Speakers ──► WASAPI loopback ──► Vosk (offline) ──► "Altri" segments ┘
-                                                                     │
-                     transcript + your notes ─► PII masking ─► LLM (OpenRouter, JSON)
-                                                                     │
-                                   unmask locally ◄── structured notes (Markdown)
-```
-
 - **Two channels, two speakers.** Your mic is "Io" (me) and the system audio loopback is "Altri" (others). This attributes speakers without diarization models or virtual audio drivers.
 - **Streaming ASR.** One Vosk recognizer per channel. A partial result that stops changing for 900 ms is forced to final, so the transcript keeps up with the conversation.
 - **Privacy by design.** Audio never leaves the PC. Before the transcript goes to the LLM:
