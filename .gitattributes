@@ -1,0 +1,13 @@
+# Normalize text files to LF in the repository.
+* text=auto eol=lf
+
+# Hash-pinned file: its SHA-256 is a constant in src/integrity.py, so git must never
+# rewrite its line endings (that would make every clone reject the speech model).
+src/model_manifest.json -text
+
+# Windows scripts keep CRLF.
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+
+*.wav binary
+*.png binary

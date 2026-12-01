@@ -1,0 +1,11 @@
+﻿# Direct dependencies. Locked with hashes into requirements.txt via:
+#   .\.venv\Scripts\python.exe -m piptools compile --generate-hashes requirements.in
+PyQt5==5.15.11
+sounddevice==0.5.6
+soundcard==0.4.6
+vosk==0.3.45
+numpy==2.5.5
+httpx==0.29.0
+python-dotenv==1.2.2
+sqlcipher3-wheels==0.5.7
+keyring==25.7.0

@@ -1,0 +1,11 @@
+Minutia
+Copyright 2026 Michele Grimaldi (Mike014)
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components (installed separately, not redistributed in this repository):
+- Vosk speech recognition (Apache-2.0) and the vosk-model-small-it-0.22 model,
+  https://alphacephei.com/vosk/
+- PyQt5 (GPL v3 / commercial), https://www.riverbankcomputing.com/software/pyqt/
+- SQLCipher community edition (BSD-style), https://www.zetetic.net/sqlcipher/
+- See requirements.txt for the complete, hash-locked dependency list.
