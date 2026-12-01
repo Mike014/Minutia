@@ -81,7 +81,7 @@ Optional: to mask names and places too, install
 ## Tests
 
 ```powershell
-.\.venv\Scripts\python.exe -I -m pytest                       # 167 automated tests, ~25 s
+.\.venv\Scripts\python.exe -I -m pytest                       # 176 automated tests, ~25 s
 $env:RUN_HARDWARE_TESTS=1; .\.venv\Scripts\python.exe -m pytest tests/test_hardware.py
 ```
 

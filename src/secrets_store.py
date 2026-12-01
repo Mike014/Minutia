@@ -50,6 +50,15 @@ def get_or_create_db_key() -> str:
     return key
 
 
+_OPENROUTER_KEY = re.compile(r"sk-or-(?:v\d+-)?[A-Za-z0-9_-]{20,}")
+
+
+def looks_like_openrouter_key(value: str) -> bool:
+    """OpenRouter keys look like sk-or-v1-<64 hex>. Catches pasting the wrong thing
+    (for example a password), which would otherwise be stored and sent to the API."""
+    return bool(_OPENROUTER_KEY.fullmatch(value.strip()))
+
+
 def get_api_key() -> str:
     return keyring.get_password(SERVICE, API_KEY) or ""
 

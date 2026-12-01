@@ -67,10 +67,20 @@ def test_http_error_propagates(monkeypatch):
     keyring.set_password("Minutia", "openrouter-api-key", "k")
 
     def post(url, **kw):
-        return httpx.Response(401, json={"error": "bad key"}, request=httpx.Request("POST", url))
+        return httpx.Response(500, json={"error": "boom"}, request=httpx.Request("POST", url))
 
     monkeypatch.setattr(summarize.httpx, "post", post)
     with pytest.raises(httpx.HTTPStatusError):
+        OpenRouter().chat_json("s", "u")
+
+
+@pytest.mark.parametrize("status,text", [(401, "rifiutato la chiave"), (402, "Credito"), (429, "Troppe richieste")])
+def test_common_errors_have_clear_messages(monkeypatch, status, text):
+    keyring.set_password("Minutia", "openrouter-api-key", "k")
+    monkeypatch.setattr(
+        summarize.httpx, "post", lambda url, **kw: httpx.Response(status, json={}, request=httpx.Request("POST", url))
+    )
+    with pytest.raises(RuntimeError, match=text):
         OpenRouter().chat_json("s", "u")
 
 

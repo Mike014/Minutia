@@ -154,11 +154,11 @@ def test_api_key_entered_in_settings_goes_to_keyring(qtbot, store, monkeypatch):
 
     from src import ui
 
-    monkeypatch.setattr(QInputDialog, "getText", staticmethod(lambda *a, **k: ("sk-or-from-ui", True)))
+    monkeypatch.setattr(QInputDialog, "getText", staticmethod(lambda *a, **k: ("sk-or-v1-" + "a" * 64, True)))
     w = ui.MainWindow(store, "model")
     qtbot.addWidget(w)
     w._settings()
-    assert secrets_store.get_api_key() == "sk-or-from-ui"
+    assert secrets_store.get_api_key() == "sk-or-v1-" + "a" * 64
 
 
 # --- 3. Transport ----------------------------------------------------------------------
@@ -322,3 +322,27 @@ def test_transcript_html_is_escaped(window):
     html = window.transcript_view.toHtml()
     assert "file:///C:/x" not in html.replace("&quot;", '"').split("&lt;a href=")[0]
     assert "<img" not in html
+
+
+# --- Settings: only values shaped like an OpenRouter key are stored ----------------------
+
+
+@pytest.mark.parametrize("value", ["ScalaMinoPass", "password123", "sk-or-short", "Bearer sk-or-v1-" + "a" * 64, "sk-or-v1-" + "a" * 30 + " x"])
+def test_settings_rejects_values_that_are_not_openrouter_keys(qtbot, store, monkeypatch, value):
+    from PyQt5.QtWidgets import QInputDialog
+
+    from src import ui
+
+    warned = []
+    monkeypatch.setattr(QInputDialog, "getText", staticmethod(lambda *a, **k: (value, True)))
+    monkeypatch.setattr(QMessageBox, "warning", staticmethod(lambda *a, **k: warned.append(a[2])))
+    w = ui.MainWindow(store, "model")
+    qtbot.addWidget(w)
+    w._settings()
+    assert secrets_store.get_api_key() == ""
+    assert warned and "sk-or-v1-" in warned[0]
+
+
+def test_settings_accepts_real_key_format():
+    assert secrets_store.looks_like_openrouter_key("sk-or-v1-" + "0123456789abcdef" * 4)
+    assert secrets_store.looks_like_openrouter_key("  sk-or-v1-" + "f" * 64 + "\n")

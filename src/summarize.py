@@ -31,6 +31,13 @@ Sii conciso e fedele alla trascrizione: non aggiungere fatti non detti. Array vu
 
 ALLOWED_HOSTS = frozenset({"openrouter.ai", "eu.openrouter.ai"})
 
+_FRIENDLY_ERRORS = {
+    401: "OpenRouter ha rifiutato la chiave (401): è errata o è stata revocata. "
+    "Inseriscine una valida da ⚙ Impostazioni (openrouter.ai → Keys).",
+    402: "Credito OpenRouter esaurito (402): ricarica il credito su openrouter.ai.",
+    429: "Troppe richieste a OpenRouter (429): riprova tra poco.",
+}
+
 
 def tls_context() -> ssl.SSLContext:
     """TLS 1.2+, certificate and hostname verification, CAs only from the pinned certifi bundle."""
@@ -90,6 +97,8 @@ class OpenRouter:
             verify=tls_context(),
             follow_redirects=False,
         )
+        if resp.status_code in _FRIENDLY_ERRORS:
+            raise RuntimeError(_FRIENDLY_ERRORS[resp.status_code])
         resp.raise_for_status()
         content = resp.json()["choices"][0]["message"]["content"].strip()
         try:

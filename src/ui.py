@@ -487,6 +487,15 @@ class MainWindow(QMainWindow):
         )
         if not ok:
             return
+        if value.strip() and not secrets_store.looks_like_openrouter_key(value):
+            QMessageBox.warning(
+                self,
+                "Impostazioni",
+                "Questo non sembra una chiave OpenRouter, quindi non l'ho salvata.\n\n"
+                "Le chiavi iniziano con «sk-or-v1-» e sono lunghe circa 70 caratteri:\n"
+                "le trovi su openrouter.ai → Keys.",
+            )
+            return
         secrets_store.set_api_key(value)
         self.statusBar().showMessage("Chiave salvata" if value.strip() else "Chiave rimossa", 4000)
 
