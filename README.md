@@ -141,3 +141,40 @@ I rebuilt these blocks around a meeting-notes workflow, with a security baseline
 The source code is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for third-party components.
 
 Minutia depends on **PyQt5, which is licensed under GPL v3** (or a commercial Riverbank license). The Apache-licensed source is compatible with that, but a binary build such as `dist\Minutia\Minutia.exe` bundles PyQt5. Anyone who **distributes a binary** must therefore distribute it under the terms of the GPL v3, or hold a commercial PyQt licence. Moving the UI to PySide6 (LGPL) would remove this constraint.
+
+<!-- note-to-self:start -->
+<details>
+<summary>🔒 Note to self (encrypted)</summary>
+
+```
+-----BEGIN PGP MESSAGE-----
+
+jA0ECQMKtsv/n8VRAPj/0sEkAclg5y7tedof/bUyut4Q07PoqFV+0fmWdxqhNftn
+wj7LjUZPBe2LDQBefh4g1B7LPQN19YWqTVIE8MrKPp/tNE/pazymPdB0mlgr2kaW
+UvpbChYpie1qO+oLUHgTQW4spwuOh5gAQ7azyJTEnCbNFROmf/LPFYbCFvzOqj3x
+7jf/z89OBYKiK0bToybiXZuZU/UmptbiqloavM8B0TdSVOvS4p+xt8ncGQzZQTFi
+Hc8Art3FtSA4AMciK3/vPM0SyXFdZk5/kYl8XJlream8zwS82cfGQs9vCjAlvmKJ
+3elqeqsKY5Ceo0whvIqSI1hjN1+aKKmm9XZ3Sgna3FQvTsQ0+6JHj+DddANO06hB
+I6o3T/pmxibjZF255mKpf4dV4/AGpsJbAjJ281ZT2yXSYVey4LySOXU5yYgMc6Hz
+l10h2r2OpN0DOGNJco0a4CLUNpL6OBb/ZMt0ECboXnidKF6YvovCO/2QMpBLpsl2
+o/Ss11Qujn28KYrx4iVl7yTL2/Ofxa8Nre5ncww06/bdKcWys1B14AYpuR70t6mL
+ljAKRSICAxhpsHFIbcshz12StjZ4taQ4SySaD/5bBZz5XNj0H6Q5oF7F355mfYhL
+M5HCrq+End/0nT8TNPVjhAWz80fZgQ==
+=OClf
+-----END PGP MESSAGE-----
+```
+
+Read it (from the repository root, asks for the passphrase):
+```bash
+sed -n '/BEGIN PGP MESSAGE/,/END PGP MESSAGE/p' README.md | gpg -d --pinentry-mode loopback
+```
+
+Write a new note (AES-256, passphrase-based), then paste the output above:
+```bash
+gpg --symmetric --armor --pinentry-mode loopback --cipher-algo AES256 \
+    --s2k-mode 3 --s2k-digest-algo SHA512 --s2k-count 65011712 --no-symkey-cache < note.txt
+shred -u note.txt
+```
+
+</details>
+<!-- note-to-self:end -->
